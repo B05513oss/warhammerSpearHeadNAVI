@@ -1,0 +1,8 @@
+'use strict';
+function objectiveCounts(rows,owner){if(!['A','B'].includes(owner)||!Array.isArray(rows)||!rows.length||rows.length>20||rows.some(x=>!['A','B','none'].includes(x)))throw Error('全目標の支配状況を確認してください');return {owned:rows.filter(x=>x===owner).length,enemy:rows.filter(x=>x!=='none'&&x!==owner).length};}
+if(typeof module!=='undefined')module.exports={objectiveCounts};
+if(typeof document!=='undefined'){
+ const e=id=>document.getElementById(id);let key=null;const phaseKey=()=>{const s=window.phaseStore?.get()?.s;return s&&!s.done&&!s.awaitFirst&&s.phase===6?`${s.round}:${s.actor}`:null;};
+ e('objectiveBuild').onclick=()=>{const n=Number(e('objectiveCount').value);key=phaseKey();if(!key||!Number.isInteger(n)||n<1||n>20){e('objectiveStatus').textContent='ターン終了時に目標数を1～20で指定してください';return;}e('objectiveRows').replaceChildren();for(let i=0;i<n;i++){const l=document.createElement('label'),s=document.createElement('select');l.textContent=`目標 ${i+1}`;for(const [v,t] of [['','未確認'],['A','自軍'],['B','敵軍'],['none','どちらでもない']])s.add(new Option(t,v));l.append(s);e('objectiveRows').append(l);}e('objectiveStatus').textContent='全目標を確認してください';};
+ e('objectiveApply').onclick=()=>{try{if(!key||key!==phaseKey())throw Error('現在のターン用に目標欄を作成してください');const owner=e('scoreSide').value;if(key.split(':')[1]!==owner)throw Error('現在の得点側を選択してください');const c=objectiveCounts([...e('objectiveRows').querySelectorAll('select')].map(x=>x.value),owner);e('objectiveConfirmed').checked=false;e('owned').value=c.owned;e('enemy').value=c.enemy;window.matchJournal?.record('作戦目標',owner,'確保数 自軍側 '+c.owned+' / 相手側 '+c.enemy+' を反映');e('objectiveStatus').textContent='反映済み。得点確定は別途実行してください。';}catch(err){e('objectiveStatus').textContent=err.message;}};
+}
