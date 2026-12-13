@@ -58,3 +58,20 @@ html,body{height:100%;overflow:hidden}body,body.in-battle,body:not(.in-battle){m
 .workspace #trackError:not(:empty),.workspace #error:not(:empty){border-left:3px solid var(--enemy);padding:6px 8px}
 #matchGuide button:focus-visible{outline:2px solid white;outline-offset:-2px}
 @media(max-width:700px){.workspace .unit-tile button,.workspace .ability-card button{min-height:44px}.workspace #infoBody .navi-detail-list{grid-template-columns:minmax(0,1fr)}.workspace #infoBody .navi-detail-list dt{margin-top:4px}}
+
+/* V5.0.1 compact workspace */
+body,body.in-battle,body:not(.in-battle){height:100dvh;padding:4px;gap:3px}
+.masthead,body.in-battle .masthead{display:flex;flex-wrap:wrap;gap:2px;padding:2px;border:0;align-items:center}
+.masthead .eyebrow,.masthead h1{display:none}
+#layoutControls{order:0;gap:3px;flex-wrap:wrap;align-items:center}
+#layoutControls button{margin:0;min-height:32px;padding:4px 8px;font-size:12px}
+#headerStatus{order:1;min-width:0;font-size:12px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#headerStatus:empty{display:none}
+#battleNotice{flex:none;display:flex;align-items:center;gap:6px;min-height:30px;height:30px;margin:0;padding:2px 6px;background:#242528;color:#eee;border:1px solid #756344;text-align:left;font-size:12px;min-width:0}
+#battleNotice span:first-child{flex:none;color:#d8b66c;font-weight:bold}#battleNotice[data-owner=A] span:first-child{color:#9dc9ef}#battleNotice[data-owner=B] span:first-child{color:#efa29a}#battleNotice span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#workspace.own-closed #centerWindow{grid-template-rows:minmax(0,1fr) 0 0}#workspace.own-closed #centerWindow>.split{display:none}
+#workspace[style*="--enemy-height: 0%"] #centerWindow{grid-template-rows:0 0 minmax(0,1fr)}
+.workspace select{width:auto;max-width:min(100%,18em);min-height:34px;padding:4px 8px;font-size:13px;vertical-align:middle}
+.workspace label:has(>select){display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;margin:3px 6px 3px 0;max-width:100%}
+.workspace label:has(>#a),.workspace label:has(>#b){display:flex}
+@media(max-width:700px){#layoutControls{width:100%}#layoutControls button{flex:1 0 auto;min-height:36px;padding:3px 5px;font-size:12px}#headerStatus{flex-basis:100%}#workspace{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}#workspace>#centerWindow{grid-column:1;grid-row:1}#workspace>#rightWindow{position:absolute;inset:0 0 0 auto;width:min(94vw,420px);z-index:10;max-height:100%;overflow:auto}#workspace>#leftWindow{width:min(84vw,350px)}.workspace article{padding:4px}.workspace section{padding:5px;margin:3px 0}.workspace h2{font-size:15px}.workspace h3{font-size:14px}.workspace select{max-width:min(100%,12em)}#matchGuide{min-height:30px;gap:3px}#matchGuide button{font-size:11px}}
