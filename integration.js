@@ -1,0 +1,5 @@
+'use strict';
+function syncOverview(){const p=window.phaseStore?.get()?.s;const visible=!document.getElementById('phasePanel').hidden&&!!p;document.getElementById('supportPanel').hidden=!visible;if(!visible)return;document.getElementById('overviewRound').textContent=`第${p.round}ラウンド / 4`;document.getElementById('who').textContent=p.first==='A'?'自軍':'敵軍';const key=`${p.round}:${p.actor}:${p.phase}`;if(syncOverview.last!==key){syncOverview.last=key;document.getElementById("objectiveConfirmed").checked=false;document.getElementById("owned").value=0;document.getElementById("enemy").value=0;document.getElementById('scoreRound').value=p.round;const side=document.getElementById('scoreSide');side.value=p.actor;side.onchange?.();}}
+new MutationObserver(syncOverview).observe(document.getElementById('phaseStatus'),{childList:true});new MutationObserver(syncOverview).observe(document.getElementById('phasePanel'),{attributes:true,attributeFilter:['hidden']});syncOverview();
+
+for(const id of ["owned","enemy","objectiveCount","scoreSide"])document.getElementById(id).addEventListener("input",()=>{document.getElementById("objectiveConfirmed").checked=false;});

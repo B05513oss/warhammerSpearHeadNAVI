@@ -1,0 +1,60 @@
+html,body{height:100%;overflow:hidden}body,body.in-battle,body:not(.in-battle){max-width:none;margin:0;padding:8px;display:flex;flex-direction:column;gap:6px}.masthead,body.in-battle .masthead{display:flex;align-items:center;gap:16px;padding:4px 8px;flex:none}.masthead h1{font-size:18px;margin:0}.masthead small{font-size:12px}.workspace{display:grid;grid-template-columns:var(--left,15%) 6px minmax(0,1fr) 6px var(--right,25%);flex:1;min-height:0;gap:0}.workspace aside,.workspace main,.workspace article{min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;background:#1b1d21;padding:8px;border:1px solid #454039}.workspace main{display:grid;grid-template-rows:minmax(0,var(--enemy-height,25%)) 6px minmax(0,1fr);padding:0;overflow:hidden}.workspace section{margin:4px 0;padding:8px;box-shadow:none}.workspace h2{font-size:18px;margin:4px 0}.workspace h3{font-size:15px}.workspace button{min-height:36px;padding:7px;font-size:14px}.workspace .tabs{flex-wrap:wrap}.workspace #quickNav{position:static;display:block}.workspace #quickNav[hidden]{display:block}.workspace #battleBar{display:none}.workspace #abilityList,.workspace #unitRows{max-height:none;overflow:visible}.workspace .choiceCards{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}.workspace .choiceCard span,.workspace .choiceCard small{display:none}.workspace .ability-card p{cursor:pointer}.workspace .ability-card p:not(:focus){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.workspace .split{background:#756344;cursor:col-resize;touch-action:none}.workspace .split.horizontal{cursor:row-resize}.workspace .split:focus{outline:2px solid white}.workspace .enemy-title{color:var(--enemy)}.workspace .own-title{color:var(--own)}.workspace #enemyActions .side-a,.workspace #abilityList>.side-b{display:none}.workspace #enemyActions .ability-card{padding:4px;border-bottom:1px solid #555}.workspace #enemyActions p{margin:3px 0}.workspace #enemyActions .unit-tile{padding:4px}.workspace #enemyActions .unit-tile details{display:none}.workspace #unitRows>.side-b{display:none!important}.workspace #armyTabs{display:none}.workspace #infoBody{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}.workspace #infoBody button{display:none}.workspace #infoBody details{display:block}.workspace #infoBody details>*{display:block}.workspace #infoBody p{white-space:normal}.workspace #error{margin:0}.workspace [hidden]{display:none!important}.workspace #enemyActions .army-group{margin:0;padding:4px}.workspace #enemyActions .army-group h3{display:none}#headerStatus{font-size:14px;flex:1}#layoutControls{display:flex;gap:4px}#layoutControls button{min-height:32px;padding:4px 8px;font-size:12px}
+@media(max-width:700px){.masthead{flex-wrap:wrap}.workspace{grid-template-columns:var(--left,0px) 4px minmax(0,1fr) 4px var(--right,0px)}.workspace aside{padding:4px}.workspace button{font-size:13px}}
+.workspace main{grid-template-rows:minmax(0,calc((100% - 6px)*var(--enemy-ratio,.25))) 6px minmax(0,1fr);grid-template-rows:minmax(0,var(--enemy-height,25%)) 6px minmax(0,1fr)}.workspace #quickNav .tabs{display:grid;grid-template-columns:1fr}.workspace #quickNav .tabs button{width:100%}.workspace #phasePanel{overflow:visible}.workspace #abilityList>p{max-height:1.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}.workspace #phasePanel #phaseControls{position:sticky;top:0;background:var(--panel);z-index:4}.workspace article{overflow-anchor:none}.workspace #enemyWindow{align-self:stretch}.workspace #ownWindow{align-self:stretch}
+.workspace main{height:100%;grid-template-rows:minmax(0,var(--enemy-height,25%)) 6px minmax(0,1fr)}.workspace{grid-template-rows:minmax(0,1fr)}.workspace aside{padding:6px}.workspace aside:has(#quickNav){overflow-x:hidden}
+.workspace main{grid-template-rows:minmax(0,var(--enemy-height,25%)) 6px minmax(0,1fr)}.workspace #ownWindow{overflow-y:auto;overflow-anchor:none}.workspace #enemyActions>p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}.workspace #phasePanel h2{position:static}.workspace #enemyActions:empty::after{content:'現在表示する敵軍行動なし。部隊メニューで敵軍部隊を確認できます。';color:#bbb;font-size:13px}
+
+#matchGuide{display:flex;align-items:center;gap:8px;min-height:32px;flex:none;background:#22252a;border:1px solid #756344;padding:0 6px}
+#matchGuide button{margin:0;min-height:30px;padding:2px 8px;font-size:13px}
+#matchGuide button:first-child{flex:1;min-width:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#matchGuide span{white-space:nowrap;font-size:12px}
+#matchGuide [hidden]{display:none}
+.guide-highlight{outline:2px solid #d8ae60;outline-offset:-2px}
+#rightWindow{display:flex;flex-direction:column}
+#rightWindow:has(.journal-rows){overflow:hidden}
+#infoBody:has(.journal-rows){display:flex;flex-direction:column;min-height:0}
+.journal-rows{margin:4px 0;overflow:auto;min-height:0;padding-left:1.6em;overflow-anchor:none}
+.journal-rows li{padding:4px;border-bottom:1px solid #454039}
+.workspace #infoBody .journal-rows button{display:inline-block;margin-left:6px;min-height:26px}
+.workspace .choiceCard span,.workspace .choiceCard small{display:block;text-align:left}
+.workspace .choiceCard strong{display:block;text-align:left}
+#layoutControls{flex-wrap:wrap}
+#workspace[style*="--left: 0%"] #leftWindow,#workspace[style*="--right: 0%"] #rightWindow,#workspace[style*="--enemy-height: 0%"] #enemyWindow{visibility:hidden;padding:0;border:0}
+@media(max-width:700px){
+  #workspace{position:relative;grid-template-columns:0 0 minmax(0,1fr) 0 0}
+  #leftWindow,#rightWindow{display:none;position:absolute;top:0;bottom:0;z-index:8;width:min(84vw,350px)}
+  #leftWindow{left:0} #rightWindow{right:0}
+  #workspace[style*="--left:"]:not([style*="--left: 0%"]) #leftWindow{display:block}
+  #workspace[style*="--right:"]:not([style*="--right: 0%"]) #rightWindow{display:flex}
+  #layoutControls button{font-size:11px}
+}
+@media(max-width:700px){
+  #workspace > #centerWindow{grid-column:3;grid-row:1}
+  #workspace > .split{display:none}
+  #workspace > #leftWindow,#workspace > #rightWindow{box-sizing:border-box}
+}
+#infoBody dl{margin:8px 0;display:grid;grid-template-columns:minmax(5.5em,auto) minmax(0,1fr);gap:4px 8px}
+#infoBody dt{color:#e8c680}
+#infoBody dd{margin:0;overflow-wrap:anywhere}
+.workspace #infoBody button[data-navi-info]{display:block;margin:4px 0}
+
+#enemyPhaseRows .ability-card,#abilityList > .ability-card{padding:6px;border:1px solid #756344;border-radius:6px;margin:4px 0}
+#enemyPhaseRows .ability-card{border-left:4px solid #b96b6b}
+#abilityList > .ability-card{border-left:4px solid #6b9ab9}
+#enemyPhaseRows .ability-card p,#abilityList > .ability-card p{margin:4px 0;overflow-wrap:anywhere}
+
+#infoBody .navi-detail-list{margin:8px 0;display:grid;gap:3px}#infoBody .navi-detail-list dt{font-size:12px;font-weight:700;color:#d8b66c;margin-top:6px}#infoBody .navi-detail-list dd{margin:0;padding:4px 0 8px;border-bottom:1px solid #454039;white-space:pre-wrap;overflow-wrap:anywhere}#infoBody .navi-detail-status{border-left:3px solid #d8b66c;padding:6px 8px;background:#242b34}
+
+/* ALPHA5.6: presentation only; preserve controls and pane geometry. */
+.workspace .unit-tile{line-height:1.55;border-top:1px solid #65615a;padding-block:8px}
+.workspace .army-group.side-a{border-left-color:var(--own)}
+.workspace .army-group.side-b{border-left-color:var(--enemy)}
+.workspace .ability-card{line-height:1.5}
+.workspace .ability-card p:focus-visible,.workspace summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.workspace button:disabled{color:#c5c5c5;background:#3c3d40;cursor:default}
+.workspace .tabs button[aria-pressed=true]{outline:2px solid var(--gold);outline-offset:-2px}
+.workspace #infoBody .navi-detail-list dd{line-height:1.65}
+.workspace #phaseCheck{line-height:1.6}
+.workspace #trackError:not(:empty),.workspace #error:not(:empty){border-left:3px solid var(--enemy);padding:6px 8px}
+#matchGuide button:focus-visible{outline:2px solid white;outline-offset:-2px}
+@media(max-width:700px){.workspace .unit-tile button,.workspace .ability-card button{min-height:44px}.workspace #infoBody .navi-detail-list{grid-template-columns:minmax(0,1fr)}.workspace #infoBody .navi-detail-list dt{margin-top:4px}}
