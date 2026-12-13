@@ -14,6 +14,7 @@
   count.setAttribute('aria-live','polite');
   bar.append(message,count,next);
   document.body.append(bar);
+  const notice=document.createElement('button');notice.id='battleNotice';notice.type='button';notice.setAttribute('aria-live','polite');document.body.insertBefore(notice,document.body.firstChild);const side=document.createElement('span'),noticeText=document.createElement('span');notice.append(side,noticeText);notice.onclick=()=>message.click();
   let entries=[], index=0;
   function update(){
     const p=get('phasePanel').hidden?null:window.phaseStore.get();
@@ -55,6 +56,7 @@
     if(rows.map(r=>r.name).join('\n')!==entries.map(r=>r.name).join('\n'))index=0;
     entries=rows;
     message.textContent=entries[index].name;
+    const entry=entries[index];const owner=entry.rule?.owner||(entry.name.startsWith('敵軍')?'B':entry.name.startsWith('自軍')?'A':null);notice.dataset.owner=owner||'common';side.textContent=owner==='B'?'⚔ 敵軍':owner==='A'?'◆ 自軍':'ⓘ 共通';noticeText.textContent=entry.name.replace(/^(敵軍|自軍)(?=「)/,'');notice.title=entry.name;notice.setAttribute('aria-label',entry.name+'。詳細を表示');
     message.title=entries[index].name;
     message.setAttribute('aria-label',entries[index].name+'。詳細を確認');
     count.textContent=entries.length>1?(index+1)+' / '+entries.length+' 件':'';
@@ -67,7 +69,7 @@
     const r=entry.rule;
     const details=entry.record||entry.name;
     document.querySelectorAll('.guide-highlight').forEach(el=>el.classList.remove('guide-highlight'));
-    if(get('rightWindow').getBoundingClientRect().width<30)get('toggleRightWindow').click();
+    if(get('rightWindow').getBoundingClientRect().width<30||getComputedStyle(get('rightWindow')).visibility==='hidden')get('toggleRightWindow').click();
     window.workspaceInfo.open(details);
     let target=entry.target&&document.querySelector(entry.target);
     if(r){
@@ -75,6 +77,8 @@
       target=[...scope.querySelectorAll('[data-guide-detail]')].find(el=>el.dataset.guideDetail.split('\n')[0]===r.name);
     }
     if(target){
+      if(target.closest('#ownWindow')&&get('ownWindow').hidden)get('toggleOwnWindow').click();
+      if(target.closest('#enemyWindow')&&get('enemyWindow').getBoundingClientRect().height<12)get('toggleEnemyWindow').click();
       for(let parent=target.parentElement;parent;parent=parent.parentElement){
         if(parent.tagName==='DETAILS')parent.open=true;
       }
