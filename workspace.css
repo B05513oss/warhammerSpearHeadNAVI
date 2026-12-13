@@ -75,3 +75,20 @@ body,body.in-battle,body:not(.in-battle){height:100dvh;padding:4px;gap:3px}
 .workspace label:has(>select){display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;margin:3px 6px 3px 0;max-width:100%}
 .workspace label:has(>#a),.workspace label:has(>#b){display:flex}
 @media(max-width:700px){#layoutControls{width:100%}#layoutControls button{flex:1 0 auto;min-height:36px;padding:3px 5px;font-size:12px}#headerStatus{flex-basis:100%}#workspace{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}#workspace>#centerWindow{grid-column:1;grid-row:1}#workspace>#rightWindow{position:absolute;inset:0 0 0 auto;width:min(94vw,420px);z-index:10;max-height:100%;overflow:auto}#workspace>#leftWindow{width:min(84vw,350px)}.workspace article{padding:4px}.workspace section{padding:5px;margin:3px 0}.workspace h2{font-size:15px}.workspace h3{font-size:14px}.workspace select{max-width:min(100%,12em)}#matchGuide{min-height:30px;gap:3px}#matchGuide button{font-size:11px}}
+
+/* RC2 explicit visibility and compact controls */
+#workspace.left-closed{grid-template-columns:0 0 minmax(0,1fr) 6px var(--right,25%)}
+#workspace.right-closed{grid-template-columns:var(--left,15%) 6px minmax(0,1fr) 0 0}
+#workspace.left-closed.right-closed{grid-template-columns:0 0 minmax(0,1fr) 0 0}
+#workspace.enemy-closed #centerWindow{grid-template-rows:0 0 minmax(0,1fr)}
+#workspace.enemy-closed #centerWindow>.split{display:none}
+#workspace .panelClose{float:right;flex:none;align-self:flex-end;min-height:32px;padding:2px 10px;margin:0 0 2px 4px}
+#layoutControls button[aria-pressed=false]{background:#383a3e;color:#eee}#layoutControls button[aria-pressed=true]{background:var(--gold);color:#161616}
+#layoutControls #undoMatch{width:auto;flex:0 0 auto;min-width:36px}
+@media(max-width:700px){#workspace,#workspace.left-closed,#workspace.right-closed,#workspace.left-closed.right-closed{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}#workspace>#centerWindow{grid-column:1;grid-row:1}#workspace>#leftWindow,#workspace>#rightWindow{position:absolute;inset:0;width:100%;z-index:10;visibility:visible}#workspace>#leftWindow:not([hidden]){display:block}#workspace>#rightWindow:not([hidden]){display:flex}#workspace>[hidden]{display:none!important}#layoutControls button{flex:1 1 auto;min-height:32px;padding:3px 5px}#layoutControls #undoMatch{flex:0 0 auto;min-height:32px}#headerStatus:empty{display:none}}
+
+/* RC3: explicit grid placement prevents hidden children shifting into splitter tracks. */
+#workspace>#leftWindow{grid-column:1;grid-row:1}#workspace>#centerWindow{grid-column:3;grid-row:1}#workspace>#rightWindow{grid-column:5;grid-row:1}#workspace>.split:nth-child(2){grid-column:2;grid-row:1}#workspace>.split:nth-child(4){grid-column:4;grid-row:1}
+#centerWindow>#enemyWindow{grid-row:1;grid-column:1}#centerWindow>.split{grid-row:2;grid-column:1}#centerWindow>#ownWindow{grid-row:3;grid-column:1}#workspace.left-closed>.split:nth-child(2),#workspace.right-closed>.split:nth-child(4){display:none}#workspace.center-closed>#centerWindow{visibility:hidden}
+@media(max-width:700px){#workspace,#workspace.left-closed,#workspace.right-closed,#workspace.left-closed.right-closed{display:flex;flex-direction:column;min-height:0}#workspace>#leftWindow,#workspace>#rightWindow{position:static;inset:auto;width:100%;max-height:none;flex:1 1 0;min-height:0}#workspace>#centerWindow{flex:2 1 0;height:auto;min-height:0}#workspace.center-closed>#centerWindow{display:none}#workspace>.split{display:none}#workspace>[hidden]{display:none!important}}
+#guideDetail,#noticeDetail{flex:none;max-height:25dvh;overflow:auto;padding:6px;border:1px solid #756344;background:#242528;font-size:13px;white-space:pre-wrap}#guideDetail[hidden],#noticeDetail[hidden]{display:none!important}#battleNotice[aria-expanded=true],#matchGuide>button[aria-expanded=true]{outline:2px solid #d8b66c}

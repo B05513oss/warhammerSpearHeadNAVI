@@ -159,7 +159,7 @@
   }
   const button = document.createElement('button');
   button.id='undoMatch';
-  button.textContent='直前の対戦操作を戻す';
+  button.textContent='↶';button.title='直前の対戦操作を戻す';button.setAttribute('aria-label',button.title);
   button.onclick=()=>{
     const entry=undo.at(-1);
     if(!entry||!previous)return;
